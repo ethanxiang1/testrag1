@@ -1,0 +1,11 @@
+torch>=2.0
+transformers>=4.30
+sentence-transformers>=2.2.2
+faiss-cpu
+fastapi
+uvicorn
+pydantic
+pyyaml
+tqdm
+numpy
+scikit-learn

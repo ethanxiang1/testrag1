@@ -1,0 +1,48 @@
+dataset:
+  sources:
+    - name: "product_manuals"
+      path: "data/sources/product_manuals.jsonl"
+      threshold: 0.45
+    - name: "faqs"
+      path: "data/sources/faqs.jsonl"
+      threshold: 0.6
+    - name: "troubleshooting"
+      path: "data/sources/troubleshooting.jsonl"
+      threshold: 0.55
+    - name: "internal_kb"
+      path: "data/sources/internal_kb.jsonl"
+      threshold: 0.6
+
+model:
+  retriever_encoder: "sentence-transformers/all-MiniLM-L6-v2"
+  embedding_dim: 384
+  generator_model: "google/flan-t5-small"
+  generator_max_input_length: 512
+  generator_max_target_length: 128
+
+retrieval:
+  per_source_topk: 8
+  final_topk: 8
+  normalize_embeddings: true
+  faiss_index_dir: "artifacts/faiss_indices"
+
+weighting:
+  defaults:
+    product_manuals: 1.0
+    faqs: 1.0
+    troubleshooting: 1.0
+    internal_kb: 1.0
+  sku_boost: 2.0
+  errorcode_boost: 1.6
+
+generation:
+  device: "cuda"
+  fp16: true
+  num_beams: 4
+
+evaluation:
+  self_eval_threshold: 0.6
+
+server:
+  host: "127.0.0.1"
+  port: 8000
